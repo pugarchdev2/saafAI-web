@@ -216,13 +216,16 @@
 
     const SERVICE_CITY = 'nagpur'
     const SERVICE_RADIUS_KM = 3
+    const BACKEND_BASE_URL =
+      process.env.NEXT_PUBLIC_BACKEND_URL ||
+      'https://daily-dash-backend-development.vercel.app'
 
     // Fetch locations from API
     const fetchToiletLocations = useCallback(async () => {
       setLoading(true)
       try {
         const response = await fetch(
-          `https://dash-backend-five.vercel.app/api/locations/saafai_locations?company_id=${companyId}`,
+          `${BACKEND_BASE_URL}/api/locations/saafai_locations?company_id=${companyId}`,
           {
             method: 'GET',
             headers: {
@@ -409,7 +412,7 @@
       setIsSubmittingRequest(true)
 
       try {
-        await fetch('https://dash-backend-five.vercel.app/api/service-req', {
+        await fetch(`${BACKEND_BASE_URL}/api/service-req`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
